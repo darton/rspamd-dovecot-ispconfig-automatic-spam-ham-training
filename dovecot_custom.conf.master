@@ -5,13 +5,13 @@ protocol imap {
 plugin {
   sieve_plugins = sieve_imapsieve sieve_extprograms
 
-  # From elsewhere to Spam folder
+  # From elsewhere to Junk folder
   imapsieve_mailbox1_name = Junk
   imapsieve_mailbox1_causes = COPY APPEND
   imapsieve_mailbox1_before = file:/etc/dovecot/rspamd/rspamd-learn-spam.sieve
 
-  # From Spam folder to elsewhere
-  imapsieve_mailbox2_name = *
+  # From Junk folder to INBOX
+  imapsieve_mailbox2_name = INBOX
   imapsieve_mailbox2_from = Junk
   imapsieve_mailbox2_causes = COPY
   imapsieve_mailbox2_before = file:/etc/dovecot/rspamd/rspamd-learn-ham.sieve
